@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "awn-iclone": { "type": "http", "url": "http://127.0.0.1:8766/mcp" },
+    "awn-character-creator": { "type": "http", "url": "http://127.0.0.1:8767/mcp" },
+    "awn-blender": { "type": "http", "url": "http://127.0.0.1:8768/mcp" }
+  }
+}
