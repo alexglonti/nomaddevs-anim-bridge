@@ -9,10 +9,10 @@ By Alex Glonti and Viktoria Glonti. MIT licence.
 | Part | Port | State |
 | --- | --- | --- |
 | iClone 8 plugin (`apps/iclone-plugin`) | 8766 | Working. 24 tools, each checked live in iClone 8.70 |
-| Character Creator plugin (`apps/cc-plugin`) | 8767 | Not written yet |
+| Character Creator 4 plugin (`apps/cc-plugin`) | 8767 | Working. 8 tools, each checked live in Character Creator 4.66 |
 | Blender add-on (`apps/blender-addon`) | 8768 | Not written yet |
 
-The Claude Code side already lists all three servers. The two that are not written yet will show as not connected.
+The Claude Code side already lists all three servers. The Blender one is not written yet and will show as not connected.
 
 ## What the iClone bridge does
 
@@ -53,12 +53,36 @@ Notes from the live checks:
 - `bake_fk_to_ik` returns iClone's success status. Its effect was checked on the feet only.
 - The checks used one stock CC character. Other rigs (non-standard or non-human) are untested.
 
+## What the Character Creator bridge does
+
+Claude can read the character in the open project, list and set its shaping sliders, list its clothes, hair and accessories, and export it as an FBX file.
+
+Every tool below was called through MCP against Character Creator 4.66.5009 with stock characters in an unsaved project.
+
+| Tool | What it does | Changes the scene |
+| --- | --- | --- |
+| `get_scene_info` | Character Creator version, project path, characters and their type | no |
+| `list_shaping_categories` | The tree of shaping slider categories with slider counts | no |
+| `list_shaping_sliders` | Sliders with id, name, category, weight and range; filter by category, search text or changed only | no |
+| `set_shaping_slider` | Sets one slider by id, inside its range, and reads the weight back | yes |
+| `list_clothes` | Clothes on the character with their layer type | no |
+| `list_hair` | Hair parts, brows and beard parts | no |
+| `list_accessories` | Accessories on the character | no |
+| `export_fbx` | Exports the character as FBX with textures, only with `confirm: true` | writes files |
+
+Notes from the live checks:
+
+- A stock character had more than 1,600 shaping sliders, so `list_shaping_sliders` returns pages. Two sliders can share a display name ("Head Scale" exists twice), so `set_shaping_slider` takes the id.
+- `export_fbx` was run with the `blender`, `unreal` and `unity` presets. The files were written and their sizes read back; they were not yet opened in Blender, Unreal or Unity. An export took about 20 seconds and wrote 45 to 200 MB with 512 to 1024 pixel textures.
+- The export writes a texture folder and a `.json` file next to the FBX. Give it an empty folder.
+- The export tool asks Character Creator whether the character holds content without an export licence and refuses if so. Only licensed stock content was tested.
+
 ## Safety
 
 - Each bridge listens on 127.0.0.1 only.
 - A request with an `Origin` header is refused, so web pages cannot reach the bridge. No CORS headers are sent.
 - The tools are fixed and their arguments are checked. There is no tool that runs Python, scripts or shell commands.
-- No tool saves, opens or closes a project. Rendering needs `confirm: true` and never overwrites a file.
+- No tool saves, opens or closes a project. Rendering and FBX export need `confirm: true` and never overwrite a file.
 - Any program running under your account on the same computer can call a running bridge. Press Stop when you are done.
 
 Details and how to report a problem: [SECURITY.md](SECURITY.md).
@@ -67,7 +91,7 @@ Work on a copy of any project you care about. An assistant with these tools can 
 
 ## Install
 
-You need Windows, iClone 8 and Claude Code. The plugin uses iClone's own Python and installs nothing else.
+You need Windows, Claude Code, and iClone 8 or Character Creator 4 (or both). The plugins use the applications' own Python and install nothing else.
 
 ### 1. The iClone plugin
 
@@ -77,7 +101,11 @@ To have it in the Plugins menu every time: copy the folder `apps/iclone-plugin` 
 
 Then open Plugins > AWN Anim Bridge > Open the bridge window and press Start. The window shows the address, http://127.0.0.1:8766/mcp. If another plugin already uses port 8766, stop that one first.
 
-### 2. The Claude Code plugin
+### 2. The Character Creator plugin
+
+It works the same way. To try it once: in Character Creator choose Script > Load Python and pick `apps/cc-plugin/main.py`. To keep it: copy the folder `apps/cc-plugin` into Character Creator's `Bin64\OpenPlugin` folder, rename the copy to `AWN Anim Bridge`, and restart Character Creator. Its address is http://127.0.0.1:8767/mcp.
+
+### 3. The Claude Code plugin
 
 In Claude Code:
 
@@ -86,12 +114,13 @@ In Claude Code:
 /plugin install awn-anim-bridge@awn-anim-bridge
 ```
 
-This adds the three MCP servers and the skills. Start iClone and the bridge before you start Claude Code, or reconnect the `awn-iclone` server from `/mcp` afterwards.
+This adds the three MCP servers and the skills. Start the application and its bridge before you start Claude Code, or reconnect the server (`awn-iclone` or `awn-character-creator`) from `/mcp` afterwards.
 
-Without the plugin you can add the server alone:
+Without the plugin you can add the servers alone:
 
 ```
 claude mcp add --transport http awn-iclone http://127.0.0.1:8766/mcp
+claude mcp add --transport http awn-character-creator http://127.0.0.1:8767/mcp
 ```
 
 ## Test
@@ -110,7 +139,7 @@ curl -H "Content-Type: application/json" -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"met
 curl -i -H "Origin: https://example.com" http://127.0.0.1:8766/health
 ```
 
-The last call must answer 403.
+The last call must answer 403. Use port 8767 for the Character Creator bridge.
 
 ## Contribute
 
