@@ -1,11 +1,11 @@
 ---
 name: cc-character
-description: Work on a character in Character Creator 4 through the awn-character-creator MCP server - read the character, find and set shaping (morph) sliders, list its clothes, hair and accessories, and export it as FBX for Blender, Unreal or Unity. Use when the user asks to reshape a Character Creator character, check what it wears, or export it.
+description: Work on a character in Character Creator 4 through the nomaddevs-character-creator MCP server - read the character, find and set shaping (morph) sliders, list its clothes, hair and accessories, and export it as FBX for Blender, Unreal or Unity. Use when the user asks to reshape a Character Creator character, check what it wears, or export it.
 ---
 
 # Character Creator through the bridge
 
-The tools come from the `awn-character-creator` MCP server (http://127.0.0.1:8767/mcp). It only answers while Character Creator 4 is open and the bridge is started (Plugins > AWN Anim Bridge > Start). If the tools are missing, ask the user to start it; do not look for another route into Character Creator.
+The tools come from the `nomaddevs-character-creator` MCP server (http://127.0.0.1:8767/mcp). It only answers while Character Creator 4 is open and the bridge is started (Plugins > nomaddevs Anim Bridge > Start). If the tools are missing, ask the user to start it; do not look for another route into Character Creator.
 
 The bridge cannot load, save or create a character. The user opens the character; you change and export it. Tell the user to save under a new name if they want to keep your changes.
 

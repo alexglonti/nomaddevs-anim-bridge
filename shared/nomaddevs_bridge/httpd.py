@@ -27,7 +27,7 @@ class _Server(ThreadingHTTPServer):
 
 
 class _Handler(BaseHTTPRequestHandler):
-    server_version = "awn-anim-bridge"
+    server_version = "nomaddevs-anim-bridge"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -154,7 +154,7 @@ class BridgeServer(object):
                 return self.url
             httpd = _Server((BIND_ADDRESS, self.port), _Handler)
             httpd.bridge = self
-            thread = threading.Thread(target=httpd.serve_forever, name="awn-anim-bridge-http", daemon=True)
+            thread = threading.Thread(target=httpd.serve_forever, name="nomaddevs-anim-bridge-http", daemon=True)
             thread.start()
             self._httpd, self._thread = httpd, thread
             return self.url

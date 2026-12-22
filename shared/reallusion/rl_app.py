@@ -33,18 +33,18 @@ def configure(folder, app_name, server_name, port, tools_package, instructions):
         port=int(port),
         tools_package=tools_package,
         instructions=instructions,
-        menu_title="AWN Anim Bridge",
-        menu_object_name="awn_anim_bridge_menu",
+        menu_title="nomaddevs Anim Bridge",
+        menu_object_name="nomaddevs_anim_bridge_menu",
     )
 
 
 def _dev_mode():
-    return os.environ.get("AWN_BRIDGE_DEV") == "1"
+    return os.environ.get("NOMADDEVS_BRIDGE_DEV") == "1"
 
 
 def build_toolset(reload_modules=False, include_scratch=False):
     """Import the plugin's tool modules and let each register its tools."""
-    from awn_bridge import ToolSet
+    from nomaddevs_bridge import ToolSet
     package_name = _config["tools_package"]
     package = importlib.import_module(package_name)
     if reload_modules:
@@ -65,21 +65,21 @@ def build_toolset(reload_modules=False, include_scratch=False):
 
 
 def _build_protocol():
-    import awn_bridge
+    import nomaddevs_bridge
     import rl_pump
     toolset = build_toolset(reload_modules=_dev_mode(), include_scratch=_dev_mode())
-    return awn_bridge.Protocol(toolset, _config["server_name"], awn_bridge.__version__, rl_pump.run, _config["instructions"])
+    return nomaddevs_bridge.Protocol(toolset, _config["server_name"], nomaddevs_bridge.__version__, rl_pump.run, _config["instructions"])
 
 
 def start_server():
     """Start the bridge and return its URL. Call on the main thread."""
-    import awn_bridge
+    import nomaddevs_bridge
     import rl_pump
     if _state["server"] is not None:
         return _state["server"].url
     rl_pump.start()
     try:
-        server = awn_bridge.BridgeServer(_build_protocol(), _config["port"])
+        server = nomaddevs_bridge.BridgeServer(_build_protocol(), _config["port"])
         url = server.start()
     except Exception:
         rl_pump.stop()
@@ -107,7 +107,7 @@ def stop_server():
 def _start_dev_watch():
     """Development aid: rebuild the tool list when a tool file changes on disk.
 
-    Only active when the environment variable AWN_BRIDGE_DEV is 1. It reloads
+    Only active when the environment variable NOMADDEVS_BRIDGE_DEV is 1. It reloads
     this plugin's own tool files; it never runs code received over HTTP.
     """
     import time
@@ -138,9 +138,9 @@ def _start_dev_watch():
             return
         try:
             server.protocol.toolset = _build_protocol().toolset
-            print("awn-anim-bridge: tools reloaded (%d)" % len(server.protocol.toolset))
+            print("nomaddevs-anim-bridge: tools reloaded (%d)" % len(server.protocol.toolset))
         except Exception as problem:
-            print("awn-anim-bridge: reload failed, keeping the old tools: %r" % (problem,))
+            print("nomaddevs-anim-bridge: reload failed, keeping the old tools: %r" % (problem,))
 
     _state["watch"] = check
     rl_pump.add_tick_hook(check)
@@ -232,11 +232,11 @@ def initialize_plugin():
         action = menu.addAction("Open the bridge window")
         action.triggered.connect(show_window)
         _state["keep"].extend([menu, action])
-    if os.environ.get("AWN_BRIDGE_AUTOSTART") == "1":
+    if os.environ.get("NOMADDEVS_BRIDGE_AUTOSTART") == "1":
         try:
-            print("awn-anim-bridge: started at %s" % start_server())
+            print("nomaddevs-anim-bridge: started at %s" % start_server())
         except Exception as problem:
-            print("awn-anim-bridge: autostart failed: %r" % (problem,))
+            print("nomaddevs-anim-bridge: autostart failed: %r" % (problem,))
 
 
 def run_script():

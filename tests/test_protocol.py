@@ -2,7 +2,7 @@ import json
 import unittest
 
 import _paths  # noqa: F401
-from awn_bridge import Protocol, ToolError, ToolSet
+from nomaddevs_bridge import Protocol, ToolError, ToolSet
 
 
 def make_protocol():

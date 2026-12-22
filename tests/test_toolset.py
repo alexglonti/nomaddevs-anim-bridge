@@ -1,8 +1,8 @@
 import unittest
 
 import _paths  # noqa: F401
-from awn_bridge import ToolError, ToolSet
-from awn_bridge.toolset import check_arguments
+from nomaddevs_bridge import ToolError, ToolSet
+from nomaddevs_bridge.toolset import check_arguments
 
 SPEC = {
     "name": {"type": "string", "maxLength": 8, "required": True},

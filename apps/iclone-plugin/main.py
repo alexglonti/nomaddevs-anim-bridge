@@ -1,6 +1,6 @@
-"""AWN Anim Bridge: iClone 8 plugin.
+"""nomaddevs Anim Bridge: iClone 8 plugin.
 
-Adds "Plugins > AWN Anim Bridge" to iClone. The window starts and stops a
+Adds "Plugins > nomaddevs Anim Bridge" to iClone. The window starts and stops a
 local MCP server (http://127.0.0.1:8766/mcp) that exposes a fixed list of
 animation tools. See the repository README for the safety rules.
 """
@@ -22,7 +22,7 @@ import rl_app  # noqa: E402
 rl_app.configure(
     folder=_HERE,
     app_name="iClone 8",
-    server_name="awn-anim-bridge-iclone",
+    server_name="nomaddevs-anim-bridge-iclone",
     port=8766,
     tools_package="ic_tools",
     instructions=(

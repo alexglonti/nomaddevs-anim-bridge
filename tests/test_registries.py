@@ -9,14 +9,30 @@ import unittest
 import _paths
 
 
+class _Meta(type):
+    def __getattr__(cls, name):
+        if name.startswith("__"):
+            raise AttributeError(name)
+        return cls
+
+
+class _Dummy(metaclass=_Meta):
+    """Stands in for any class or value of an application's Python API."""
+
+    def __init__(self, *_args, **_kwargs):
+        pass
+
+
 class _Anything(types.ModuleType):
     """Stand-in for an application's Python API: every attribute exists."""
 
     def __getattr__(self, name):
         if name.startswith("__"):
             raise AttributeError(name)
-        return 0
+        return _Dummy
 
+
+API_MODULES = ("RLPy", "bpy", "bmesh")
 
 EXPECTED = {
     ("iclone-plugin", "ic_tools"): [
@@ -26,22 +42,34 @@ EXPECTED = {
         "list_clips", "load_motion", "add_clip", "break_clip", "bake_fk_to_ik",
         "list_motion_bones", "get_bone_pose", "set_bone_key", "set_effector_key",
         "list_expressions", "set_expression_key", "render_image",
+        "import_fbx", "get_object_bounds",
     ],
     ("cc-plugin", "cc_tools"): [
         "get_scene_info", "list_shaping_categories", "list_shaping_sliders", "set_shaping_slider",
         "list_clothes", "list_hair", "list_accessories", "export_fbx",
+        "import_fbx", "get_object_bounds",
+    ],
+    ("blender-addon", "nomaddevs_anim_bridge.bl_tools"): [
+        "get_scene_info", "list_objects",
+        "import_fbx", "import_obj", "export_fbx", "export_obj",
+        "get_mesh_stats", "recalculate_normals", "merge_doubles", "decimate", "apply_transforms",
+        "check_rig", "check_skin_weights", "clean_skin_weights",
+        "list_materials", "bake_textures",
     ],
 }
 SUSPICIOUS = ("python", "exec", "eval", "script", "shell", "command", "run_")
-WRITES_FILES = {"render_image", "export_fbx"}
+WRITES_FILES = {"render_image", "export_fbx", "export_obj", "bake_textures"}
 
 
 def load_toolset(app, package_name):
     """Import one app's tool package in isolation and collect its tools."""
-    from awn_bridge import ToolSet
+    from nomaddevs_bridge import ToolSet
     folder = os.path.join(_paths.ROOT, "apps", app)
-    saved_path, saved_api = list(sys.path), sys.modules.get("RLPy")
-    sys.modules["RLPy"] = _Anything("RLPy")
+    top = package_name.split(".")[0]
+    saved_path = list(sys.path)
+    saved_modules = dict((name, sys.modules.get(name)) for name in API_MODULES)
+    for name in API_MODULES:
+        sys.modules[name] = _Anything(name)
     sys.path.insert(0, folder)
     try:
         package = importlib.import_module(package_name)
@@ -51,12 +79,13 @@ def load_toolset(app, package_name):
         return toolset
     finally:
         sys.path[:] = saved_path
-        for name in [key for key in sys.modules if key == package_name or key.startswith(package_name + ".")]:
+        for name in [key for key in sys.modules if key == top or key.startswith(top + ".") or key == "rl_assets"]:
             del sys.modules[name]
-        if saved_api is None:
-            del sys.modules["RLPy"]
-        else:
-            sys.modules["RLPy"] = saved_api
+        for name, module in saved_modules.items():
+            if module is None:
+                del sys.modules[name]
+            else:
+                sys.modules[name] = module
 
 
 class Registries(unittest.TestCase):

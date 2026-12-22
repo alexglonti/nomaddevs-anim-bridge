@@ -2,7 +2,7 @@
 
 import RLPy
 
-from awn_bridge import ToolError
+from nomaddevs_bridge import ToolError
 
 NAME = {"type": "string", "maxLength": 200}
 AVATAR = dict(NAME)

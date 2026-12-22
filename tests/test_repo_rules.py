@@ -48,6 +48,16 @@ class Rules(unittest.TestCase):
                     problems.append("%s:%d uses %s.%s" % (short, node.lineno, node.value.id, node.attr))
         self.assertEqual(problems, [])
 
+    def test_no_project_file_or_script_operators(self):
+        """No bridge saves or opens the user's project, and none calls Blender's script operators."""
+        banned = ("save_mainfile", "save_as_mainfile", "open_mainfile", "read_factory_settings", "read_homefile",
+                  "ops.script", "python_file_run", "SaveProject", "LoadProject", "NewProject", "quit_blender")
+        for path in python_files():
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            for word in banned:
+                self.assertNotIn(word, text, "%s uses %s" % (os.path.relpath(path, _paths.ROOT), word))
+
     def test_bind_address_is_not_configurable(self):
         for path in python_files():
             with open(path, encoding="utf-8") as handle:

@@ -6,7 +6,7 @@ Vectors and points are (x, y, z) tuples.
 
 import math
 
-from awn_bridge import ToolError
+from nomaddevs_bridge import ToolError
 
 
 def q_mul(a, b):

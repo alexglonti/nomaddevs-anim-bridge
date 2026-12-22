@@ -1,6 +1,6 @@
-"""AWN Anim Bridge: Character Creator 4 plugin.
+"""nomaddevs Anim Bridge: Character Creator 4 plugin.
 
-Adds "Plugins > AWN Anim Bridge" to Character Creator. The window starts and
+Adds "Plugins > nomaddevs Anim Bridge" to Character Creator. The window starts and
 stops a local MCP server (http://127.0.0.1:8767/mcp) that exposes a fixed list
 of character tools. See the repository README for the safety rules.
 """
@@ -22,7 +22,7 @@ import rl_app  # noqa: E402
 rl_app.configure(
     folder=_HERE,
     app_name="Character Creator 4",
-    server_name="awn-anim-bridge-cc",
+    server_name="nomaddevs-anim-bridge-cc",
     port=8767,
     tools_package="cc_tools",
     instructions=(

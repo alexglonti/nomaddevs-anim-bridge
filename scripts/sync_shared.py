@@ -17,9 +17,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (source folder, target folder, True when the target holds only these files)
 COPIES = [
-    ("shared/awn_bridge", "apps/iclone-plugin/awn_bridge", True),
-    ("shared/awn_bridge", "apps/cc-plugin/awn_bridge", True),
-    ("shared/awn_bridge", "apps/blender-addon/awn_anim_bridge/awn_bridge", True),
+    ("shared/nomaddevs_bridge", "apps/iclone-plugin/nomaddevs_bridge", True),
+    ("shared/nomaddevs_bridge", "apps/cc-plugin/nomaddevs_bridge", True),
+    ("shared/nomaddevs_bridge", "apps/blender-addon/nomaddevs_anim_bridge/nomaddevs_bridge", True),
     ("shared/reallusion", "apps/iclone-plugin", False),
     ("shared/reallusion", "apps/cc-plugin", False),
 ]

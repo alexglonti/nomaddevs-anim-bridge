@@ -1,11 +1,11 @@
 ---
 name: iclone-animation
-description: Animate a character in iClone 8 through the awn-iclone MCP server - read the scene, load motions, key motion bones and hand, foot or hip targets, key facial expressions, set cameras and render a frame. Use when the user asks to pose or animate a character in iClone, edit a motion clip, set up a camera, or render from iClone.
+description: Animate a character in iClone 8 through the nomaddevs-iclone MCP server - read the scene, load motions, key motion bones and hand, foot or hip targets, key facial expressions, set cameras and render a frame. Use when the user asks to pose or animate a character in iClone, edit a motion clip, set up a camera, or render from iClone.
 ---
 
 # iClone animation through the bridge
 
-The tools come from the `awn-iclone` MCP server (http://127.0.0.1:8766/mcp). It only answers while iClone 8 is open and the bridge is started (Plugins > AWN Anim Bridge > Start). If the tools are missing, ask the user to start it; do not look for another route into iClone.
+The tools come from the `nomaddevs-iclone` MCP server (http://127.0.0.1:8766/mcp). It only answers while iClone 8 is open and the bridge is started (Plugins > nomaddevs Anim Bridge > Start). If the tools are missing, ask the user to start it; do not look for another route into iClone.
 
 ## Units and conventions
 

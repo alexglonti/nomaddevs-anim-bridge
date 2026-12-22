@@ -1,10 +1,10 @@
 {
-  "name": "awn-anim-bridge",
+  "name": "nomaddevs-anim-bridge",
   "version": "0.1.0",
   "description": "Local MCP bridges that let Claude work in iClone 8, Character Creator and Blender through fixed, checked tools.",
   "author": { "name": "Alex Glonti and Viktoria Glonti" },
-  "homepage": "https://github.com/alexglonti/awn-anim-bridge",
-  "repository": "https://github.com/alexglonti/awn-anim-bridge",
+  "homepage": "https://github.com/alexglonti/nomaddevs-anim-bridge",
+  "repository": "https://github.com/alexglonti/nomaddevs-anim-bridge",
   "license": "MIT",
   "keywords": ["iclone", "character-creator", "blender", "animation", "mcp"]
 }

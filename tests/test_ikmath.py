@@ -3,7 +3,7 @@ import random
 import unittest
 
 import _paths  # noqa: F401
-from awn_bridge import ToolError
+from nomaddevs_bridge import ToolError
 from ic_tools import ikmath as m
 
 

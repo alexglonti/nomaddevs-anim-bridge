@@ -1,9 +1,10 @@
 {
-  "name": "awn-anim-bridge",
+  "name": "nomaddevs-anim-bridge",
   "owner": { "name": "Alex Glonti and Viktoria Glonti" },
+  "description": "Local MCP bridges for iClone 8, Character Creator and Blender.",
   "plugins": [
     {
-      "name": "awn-anim-bridge",
+      "name": "nomaddevs-anim-bridge",
       "source": "./",
       "description": "Local MCP bridges that let Claude work in iClone 8, Character Creator and Blender through fixed, checked tools."
     }

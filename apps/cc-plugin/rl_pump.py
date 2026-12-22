@@ -52,7 +52,7 @@ class _Tick(RLPy.RPyTimerCallback):
             try:
                 hook()
             except Exception as problem:
-                print("awn-anim-bridge tick hook failed: %s" % problem)
+                print("nomaddevs-anim-bridge tick hook failed: %s" % problem)
 
 
 def start():

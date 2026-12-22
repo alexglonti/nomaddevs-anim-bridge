@@ -4,8 +4,8 @@ import socket
 import unittest
 
 import _paths  # noqa: F401
-from awn_bridge import BridgeServer, Protocol, ToolSet
-from awn_bridge import httpd
+from nomaddevs_bridge import BridgeServer, Protocol, ToolSet
+from nomaddevs_bridge import httpd
 
 
 def free_port():

@@ -4,7 +4,7 @@ import math
 
 import RLPy
 
-from awn_bridge import ToolError
+from nomaddevs_bridge import ToolError
 
 NAME = {"type": "string", "maxLength": 200}
 FRAME = {"type": "integer", "minimum": 0, "maximum": 1000000}

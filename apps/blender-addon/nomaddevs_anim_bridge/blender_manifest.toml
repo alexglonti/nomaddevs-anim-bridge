@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "nomaddevs_anim_bridge"
+version = "0.1.0"
+name = "nomaddevs Anim Bridge"
+tagline = "Local MCP bridge with fixed tools for asset work"
+maintainer = "Alex Glonti and Viktoria Glonti"
+type = "add-on"
+website = "https://github.com/alexglonti/nomaddevs-anim-bridge"
+tags = ["Import-Export", "Pipeline"]
+blender_version_min = "4.2.0"
+license = ["SPDX:MIT"]
+
+[permissions]
+network = "Serve the MCP bridge on 127.0.0.1 only"
+files = "Import, export and bake files at paths you approve"
