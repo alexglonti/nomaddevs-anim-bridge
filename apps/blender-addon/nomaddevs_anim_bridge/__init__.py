@@ -11,7 +11,7 @@ from . import bridge
 
 bl_info = {
     "name": "nomaddevs Anim Bridge",
-    "author": "Alex Glonti and Viktoria Glonti",
+    "author": "Alex Glonti",
     "version": (0, 1, 0),
     "blender": (4, 2, 0),
     "location": "3D Viewport > Sidebar > nomaddevs",

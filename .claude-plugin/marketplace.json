@@ -1,6 +1,6 @@
 {
   "name": "nomaddevs-anim-bridge",
-  "owner": { "name": "Alex Glonti and Viktoria Glonti" },
+  "owner": { "name": "Alex Glonti" },
   "description": "Local MCP bridges for iClone 8, Character Creator and Blender.",
   "plugins": [
     {

@@ -2,7 +2,7 @@
 
 A Claude Code plugin that lets Claude work inside iClone 8, Character Creator and Blender on your own computer. Each application gets a small local MCP server with a fixed list of tools. No tool runs code that arrives in a request.
 
-By Alex Glonti and Viktoria Glonti. MIT licence.
+By Alex Glonti. MIT licence.
 
 ## Status
 
